@@ -930,7 +930,9 @@ class TransverseIsotropic:
 
         ST = self.Yc * self.cosa0 * (self.sina0 + self.cosa0 / self.tan2a0)
 
-        c1 = self.SLis / self.Xc
+        # Use the in-situ shear strength selected above.  In particular, do
+        # not require setSLis() when it can be calculated from GIIc.
+        c1 = SLis / self.Xc
         c2 = (1. - sqrt(1. - 4. * (c1 + etaL) * c1)) / (2.0 * (c1 + etaL))
 
         phiC = atan(c2)
@@ -943,10 +945,10 @@ class TransverseIsotropic:
         if sigma[1] >= 0:
             FIm = (1.0 - g) * (sigma[1] / YTis) + g * (sigma[1] / YTis)**2 + (sigma[2] / SLis)**2
         else:
-            if sigma[0] < self.Yc:
-                FIm = (tauTeff / ST)**2 + (tauLeff / SLis)**2
-            else:
-                FIm = (tauTeff / ST)**2 + (tauLeff / SLis)**2
+            # LaRC03 #1 uses the effective shear stresses on the critical
+            # fracture plane (Eq. 4 / Appendix).  There is no separate
+            # longitudinal-stress branch in the matrix-compression criterion.
+            FIm = (tauTeff / ST)**2 + (tauLeff / SLis)**2
 
         # --- Fibre failure ---
         if sigma[0] >= 0:
