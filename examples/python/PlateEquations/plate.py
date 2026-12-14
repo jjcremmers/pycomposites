@@ -28,6 +28,10 @@ lam.addLayer( 'UCHSC200_SE84' , 0  , 0.2e-3 )
 lam.addLayer( 'UCHSC200_SE84' , 0  , 0.2e-3 )
 lam.addLayer( 'UCHSC200_SE84' , 90 , 0.2e-3 )
 lam.addLayer( 'UCHSC200_SE84' , 0  , 0.2e-3 )
+lam.addLayer( 'UCHSC200_SE84' , 0  , 0.2e-3 )
+lam.addLayer( 'UCHSC200_SE84' , 0  , 0.2e-3 )
+lam.addLayer( 'UCHSC200_SE84' , 90 , 0.2e-3 )
+lam.addLayer( 'UCHSC200_SE84' , 0  , 0.2e-3 )
 
 print(lam)
 
@@ -39,13 +43,13 @@ D3 = D[0,1]+2*D[2,2]
 
 print("D1: ",D1," D2: ",D2," D3: ",D3)
 
-F = 1200
+F = 1000
 
-a = 0.4
-b = 0.6
+a = 0.5
+b = 0.4
 
 x0 = 0.2
-y0 = 0.55
+y0 = 0.2
 
 nmax = 5
 
@@ -74,7 +78,7 @@ for i,x in enumerate(xplot):
 
 
 fig = plt.figure()
-ax = fig.gca(projection='3d')                
+ax = fig.add_subplot(111, projection='3d')
 x, y = np.meshgrid(xplot,yplot)
 
 print (x)
@@ -93,7 +97,7 @@ plt.savefig("Point_load.png")
 
 
 fig1 = plt.figure()
-ax1 = fig1.gca(projection='3d')
+ax1 = fig1.add_subplot(111, projection='3d')
 
 
 plt.title('Vertical displacement w(x,y)')
